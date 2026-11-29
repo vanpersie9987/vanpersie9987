@@ -7068,3 +7068,47 @@ class LcaBinaryLifting:
             return res
         # 选了奇数个负数
         return min(res - max_neg, res + min_pos)
+
+    # 2076. 处理含限制条件的好友请求 (Process Restricted Friend Requests)
+    def friendRequests(
+        self, n: int, restrictions: List[List[int]], requests: List[List[int]]
+    ) -> List[bool]:
+        class union:
+            def __init__(self, n: int):
+                self.parent = [i for i in range(n)]
+                self.rank = [1] * n
+
+            def get_root(self, p: int) -> int:
+                if self.parent[p] == p:
+                    return p
+                self.parent[p] = self.get_root(self.parent[p])
+                return self.parent[p]
+
+            def union(self, p1: int, p2: int):
+                r1 = self.get_root(p1)
+                r2 = self.get_root(p2)
+                if r1 < r2:
+                    self.parent[r1] = r2
+                else:
+                    self.parent[r2] = r1
+                    if self.rank[r1] == self.rank[r2]:
+                        self.rank[r2] += 1
+
+        u = union(n)
+        res = []
+        for r1, r2 in requests:
+            x = u.get_root(r1)
+            y = u.get_root(r2)
+            if x == y:
+                res.append(True)
+                continue
+            for r3, r4 in restrictions:
+                p = u.get_root(r3)
+                q = u.get_root(r4)
+                if p == x and q == y or p == y and q == x:
+                    res.append(False)
+                    break
+            else:
+                u.union(x, y)
+                res.append(True)
+        return res

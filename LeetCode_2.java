@@ -4789,27 +4789,21 @@ public class LeetCode_2 {
    public boolean[] friendRequests(int n, int[][] restrictions, int[][] requests) {
       boolean[] res = new boolean[requests.length];
       UnionFind2076 union = new UnionFind2076(n);
-      for (int i = 0; i < requests.length; ++i) {
+      ssearch: for (int i = 0; i < requests.length; ++i) {
          int x = union.getRoot(requests[i][0]);
          int y = union.getRoot(requests[i][1]);
          if (x == y) {
             res[i] = true;
          } else {
-            boolean flag = true;
             for (int[] restriction : restrictions) {
                int u = union.getRoot(restriction[0]);
                int v = union.getRoot(restriction[1]);
                if ((x == u && y == v) || (x == v && y == u)) {
-                  flag = false;
-                  break;
+                  continue ssearch;
                }
             }
-            if (flag) {
-               res[i] = true;
-               union.union(x, y);
-            } else {
-               res[i] = false;
-            }
+            res[i] = true;
+            union.union(x, y);
          }
       }
       return res;
