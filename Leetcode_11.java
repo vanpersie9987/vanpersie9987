@@ -4224,7 +4224,7 @@ public class Leetcode_11 {
         return -1;
 
     }
-    
+
     // 4126. 统计有效的 K 距离字符串数目 (Count Valid K-Distance Strings)
     public int countValidStrings(int n, int k) {
         int res = 1;
@@ -4238,6 +4238,61 @@ public class Leetcode_11 {
         }
         return res;
 
+    }
+
+    // 4127. 最大广告牌收益 (Maximum Billboard Revenue)
+    private int[] revenue4127;
+    private int boost4127;
+    private int[] a_4127;
+    private int[] a2_4127;
+    private long[][] memo4127;
+
+    public long maxRevenue(int[] positions, int[] revenue, int gap, int boost) {
+        int n = positions.length;
+        this.revenue4127 = revenue;
+        this.boost4127 = boost;
+        this.a_4127 = new int[n];
+        this.a2_4127 = new int[n];
+        Arrays.fill(a_4127, -1);
+        Arrays.fill(a2_4127, -1);
+        int j = 0;
+        int j2 = 0;
+        for (int i = 0; i < n; ++i) {
+            while (positions[i] - positions[j] >= gap) {
+                ++j;
+            }
+            a_4127[i] = j - 1;
+            while (positions[i] - positions[j2] >= gap * 2) {
+                ++j2;
+            }
+            a2_4127[i] = j2 - 1;
+        }
+        this.memo4127 = new long[n][3];
+        for (long[] r : memo4127) {
+            Arrays.fill(r, -1L);
+        }
+        return Math.max(dfs4127(n - 1, 0), dfs4127(n - 1, 1));
+
+    }
+
+    private long dfs4127(int i, int j) {
+        if (i < 0) {
+            return 0L;
+        }
+        if (memo4127[i][j] != -1L) {
+            return memo4127[i][j];
+        }
+        long res = dfs4127(i - 1, j);
+        if (j == 0 || j == 2) {
+            res = Math.max(res, dfs4127(a_4127[i], j) + revenue4127[i]);
+            if (j == 0) {
+                res = Math.max(res, dfs4127(a2_4127[i], j + 1) + revenue4127[i]);
+            }
+
+        } else {
+            res = Math.max(res, dfs4127(a2_4127[i], j + 1) + (long) revenue4127[i] * boost4127);
+        }
+        return memo4127[i][j] = res;
     }
 
 }
