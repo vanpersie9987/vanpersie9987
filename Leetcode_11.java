@@ -4285,12 +4285,9 @@ public class Leetcode_11 {
         long res = dfs4127(i - 1, j);
         if (j == 0 || j == 2) {
             res = Math.max(res, dfs4127(a_4127[i], j) + revenue4127[i]);
-            if (j == 0) {
-                res = Math.max(res, dfs4127(a2_4127[i], j + 1) + revenue4127[i]);
-            }
-
-        } else {
-            res = Math.max(res, dfs4127(a2_4127[i], j + 1) + (long) revenue4127[i] * boost4127);
+        }
+        if (j == 0 || j == 1) {
+            res = Math.max(res, dfs4127(a2_4127[i], j + 1) + (long) revenue4127[i] * Math.max(1, j * boost4127));
         }
         return memo4127[i][j] = res;
     }
