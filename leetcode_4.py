@@ -7132,4 +7132,20 @@ class LcaBinaryLifting:
                 s -= s * self.discount * 0.01
             return s
 
+    # 4125. 找出镜像例外 (Find the Mirror Exception)
+    def findMirrorException(self, nums: list[int]) -> int:
+        s = set(nums)
+        for x in s:
+            rev = 0
+            c = x
+            while x:
+                x, m = divmod(x, 10)
+                rev = rev * 10 + m
+            if rev not in s:
+                return c
+        return -1
+
+
+
+
 
