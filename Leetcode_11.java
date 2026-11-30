@@ -4203,4 +4203,26 @@ public class Leetcode_11 {
         return memo4123[i][j] = Math.min(dfs4123(i + 1, j), dfs4123(i + 1, j ^ 1) + nums4123[i]);
     }
 
+    // 4125. 找出镜像例外 (Find the Mirror Exception)
+    public int findMirrorException(int[] nums) {
+        Set<Integer> s = new HashSet<>();
+        for (int x : nums) {
+            s.add(x);
+        }
+        for (int x : s) {
+            int rev = 0;
+            int c = x;
+            while (x != 0) {
+                int m = x % 10;
+                rev = rev * 10 + m;
+                x /= 10;
+            }
+            if (!s.contains(rev)) {
+                return c;
+            }
+        }
+        return -1;
+        
+    }
+
 }
