@@ -7145,6 +7145,25 @@ class LcaBinaryLifting:
                 return c
         return -1
 
+    # 4126. 统计有效的 K 距离字符串数目 (Count Valid K-Distance Strings)
+    def countValidStrings(self, n: int, k: int) -> int:
+        # 以下代码放在class外部可加速
+        MOD = 10**9 + 7
+        MX = 10**5 + 1
+        POW_25 = [1] * MX
+        POW_26 = [1] * MX
+        for i in range(1, MX):
+            POW_25[i] = POW_25[i - 1] * 25
+            POW_25[i] %= MOD
+            POW_26[i] = POW_26[i - 1] * 26
+            POW_26[i] %= MOD
+        # 以上代码放在class外部可加速
+        return POW_26[k] * POW_25[n - k] % MOD
+
+
+
+        
+
 
 
 
