@@ -7173,10 +7173,8 @@ class LcaBinaryLifting:
             # 选
             if j == 0 or j == 2:
                 res = max(res, dfs(a[i], j) + revenue[i])
-                if j == 0:
-                    res = max(res, dfs(a_2[i], j + 1) + revenue[i])
-            else:
-                res = max(res, dfs(a_2[i], j + 1) + revenue[i] * boost)
+            if j == 0 or j == 1:
+                res = max(res, dfs(a_2[i], j + 1) + revenue[i] * (boost if j else 1))
             return res
         n = len(positions)
         a = [-1] * n
