@@ -4227,17 +4227,21 @@ public class Leetcode_11 {
 
     // 4126. 统计有效的 K 距离字符串数目 (Count Valid K-Distance Strings)
     public int countValidStrings(int n, int k) {
-        int res = 1;
         final int MOD = (int) (1e9 + 7);
-        for (int i = 0; i < n; ++i) {
-            if (i < k) {
-                res = (int) ((res * 26L) % MOD);
-            } else {
-                res = (int) ((res * 25L) % MOD);
-            }
+        return (int) (pow4126(26, k) * pow4126(25, n - k) % MOD); 
+    }
+
+    private long pow4126(int a, int b) {
+        if (b == 0) {
+            return 1L;
+        }
+        long res = pow4126(a, b >> 1);
+        final int MOD = (int) (1e9 + 7);
+        res = res * res % MOD;
+        if ((b & 1) != 0) {
+            res = res * a % MOD;
         }
         return res;
-
     }
 
     // 4127. 最大广告牌收益 (Maximum Billboard Revenue)
