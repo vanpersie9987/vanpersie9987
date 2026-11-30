@@ -4222,7 +4222,22 @@ public class Leetcode_11 {
             }
         }
         return -1;
-        
+
+    }
+    
+    // 4126. 统计有效的 K 距离字符串数目 (Count Valid K-Distance Strings)
+    public int countValidStrings(int n, int k) {
+        int res = 1;
+        final int MOD = (int) (1e9 + 7);
+        for (int i = 0; i < n; ++i) {
+            if (i < k) {
+                res = (int) ((res * 26L) % MOD);
+            } else {
+                res = (int) ((res * 25L) % MOD);
+            }
+        }
+        return res;
+
     }
 
 }
