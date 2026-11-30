@@ -7112,3 +7112,24 @@ class LcaBinaryLifting:
                 u.union(x, y)
                 res.append(True)
         return res
+
+    # 1357. 每隔 n 个顾客打折 (Apply Discount Every n Orders)
+    class Cashier:
+
+        def __init__(self, n: int, discount: int, products: list[int], prices: list[int]):
+            self.d = defaultdict(int)
+            for prod, price in zip(products, prices):
+                self.d[prod] = price
+            self.n = n
+            self.discount = discount
+            self.cnt = 0
+
+
+        def getBill(self, product: list[int], amount: list[int]) -> float:
+            self.cnt = (self.cnt + 1) % self.n
+            s = sum(self.d[p] * a for p, a in zip(product, amount))
+            if self.cnt == 0:
+                s -= s * self.discount * 0.01
+            return s
+
+
