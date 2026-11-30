@@ -7160,6 +7160,39 @@ class LcaBinaryLifting:
         # 以上代码放在class外部可加速
         return POW_26[k] * POW_25[n - k] % MOD
 
+    # 4127. 最大广告牌收益 (Maximum Billboard Revenue)
+    def maxRevenue(self, positions: list[int], revenue: list[int], gap: int, boost: int) -> int:
+        def bisect_search(i: int, limit: int) -> int:
+            left = 0
+            right = i - 1
+            while left <= right:
+                mid = left + ((right - left) >> 1)
+                if positions[i] - positions[mid] >= limit:
+                    left = mid + 1
+                else:
+                    right = mid - 1
+            return left - 1
+        @cache
+        def dfs(i: int, j: int) -> int:
+            if i < 0:
+                return 0
+            # 不选
+            res = dfs(i - 1, j)
+            # 选
+            if j == 0 or j == 2:
+                k = bisect_search(i, gap)
+                res = max(res, dfs(k, j) + revenue[i])
+                if j == 0:
+                    k_2 = bisect_search(i, gap * 2)
+                    res = max(res, dfs(k_2, j + 1) + revenue[i])
+            else:
+                k_2 = bisect_search(i, gap * 2)
+                res = max(res, dfs(k_2, j + 1) + revenue[i] * boost)
+            return res
+        n = len(positions)
+        res = max(dfs(n - 1, 0), dfs(n - 1, 1))
+        dfs.cache_clear()
+        return res
 
 
         
