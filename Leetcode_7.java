@@ -1949,30 +1949,23 @@ public class Leetcode_7 {
     }
 
     // 1201. 丑数 III (Ugly Number III) ---容斥原理 二分查找
-    private long ab1201;
-    private long bc1201;
-    private long ca1201;
-    private long abc1201;
-
     public int nthUglyNumber(int n, int a, int b, int c) {
-        long res = -1;
-        this.ab1201 = lcm1201(a, b);
-        this.bc1201 = lcm1201(b, c);
-        this.ca1201 = lcm1201(c, a);
-        this.abc1201 = lcm1201(ab1201, c);
+        long ab1201 = lcm1201(a, b);
+        long bc1201 = lcm1201(b, c);
+        long ca1201 = lcm1201(c, a);
+        long abc1201 = lcm1201(ab1201, c);
         int left = Math.min(Math.min(a, b), c);
-        int right = Integer.MAX_VALUE;
+        int right = (int) (2e9 + 1);
         while (left <= right) {
             long mid = left + ((right - left) >> 1);
             long count = mid / a + mid / b + mid / c - mid / ab1201 - mid / bc1201 - mid / ca1201 + mid / abc1201;
             if (count >= n) {
-                res = mid;
                 right = (int) mid - 1;
             } else {
                 left = (int) mid + 1;
             }
         }
-        return (int) res;
+        return right + 1;
 
     }
 
