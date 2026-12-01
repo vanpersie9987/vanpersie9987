@@ -7193,6 +7193,24 @@ class LcaBinaryLifting:
         dfs.cache_clear()
         return res
 
+    # 1201. 丑数 III (Ugly Number III)
+    def nthUglyNumber(self, n: int, a: int, b: int, c: int) -> int:
+        lcm_ab = lcm(a, b)
+        lcm_bc = lcm(b, c)
+        lcm_ac = lcm(a, c)
+        lcm_abc = lcm(a, b, c)
+        left = min(a, b, c)
+        right = 20**9 + 1
+        while left <= right:
+            mid = left + ((right - left) >> 1)
+            cnt = mid // a + mid // b + mid // c - mid // lcm_ab - mid // lcm_bc - mid // lcm_ac + mid // lcm_abc
+            if cnt >= n:
+                right = mid - 1
+            else:
+                left = mid + 1
+        return right + 1
+
+
 
         
 
