@@ -7200,7 +7200,7 @@ class LcaBinaryLifting:
         lcm_ac = lcm(a, c)
         lcm_abc = lcm(a, b, c)
         left = min(a, b, c)
-        right = 20**9 + 1
+        right = 20**9
         while left <= right:
             mid = left + ((right - left) >> 1)
             cnt = mid // a + mid // b + mid // c - mid // lcm_ab - mid // lcm_bc - mid // lcm_ac + mid // lcm_abc

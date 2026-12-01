@@ -1955,7 +1955,7 @@ public class Leetcode_7 {
         long ca1201 = lcm1201(c, a);
         long abc1201 = lcm1201(ab1201, c);
         int left = Math.min(Math.min(a, b), c);
-        int right = (int) (2e9 + 1);
+        int right = (int) 2e9;
         while (left <= right) {
             long mid = left + ((right - left) >> 1);
             long count = mid / a + mid / b + mid / c - mid / ab1201 - mid / bc1201 - mid / ca1201 + mid / abc1201;
