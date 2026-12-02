@@ -7210,6 +7210,50 @@ class LcaBinaryLifting:
                 left = mid + 1
         return right + 1
 
+    # 1202. 交换字符串中的元素 (Smallest String With Swaps)
+    def smallestStringWithSwaps(self, s: str, pairs: List[List[int]]) -> str:
+        class union:
+            def __init__(self, n: int):
+                self.parent = [i for i in range(n)]
+                self.rank = [1] * n
+
+            def get_root(self, p: int) -> int:
+                if self.parent[p] == p:
+                    return p
+                self.parent[p] = self.get_root(self.parent[p])
+                return self.parent[p]
+
+            def union(self, p1: int, p2: int):
+                r1 = self.get_root(p1)
+                r2 = self.get_root(p2)
+                if r1 < r2:
+                    self.parent[r1] = r2
+                else:
+                    self.parent[r2] = r1
+                    if self.rank[r1] == self.rank[r2]:
+                        self.rank[r2] += 1
+        n = len(s)
+        u = union(n)
+        for x, y in pairs:
+            u.union(x, y)
+        d = defaultdict(list)
+        for i in range(n):
+            r = u.get_root(i)
+            d[r].append(i)
+        for _l in d.values():
+            _l.sort(key=lambda o: s[o])
+        res = []
+        for i in range(n):
+            r = u.get_root(i)
+            _l = d[r]
+            res.append(s[_l.pop(0)])
+        return "".join(res)
+
+
+        
+        
+
+
 
 
         
