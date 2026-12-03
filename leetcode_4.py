@@ -7247,18 +7247,53 @@ class LcaBinaryLifting:
             r = u.get_root(i)
             _l = d[r]
             res.append(s[_l.pop(0)])
-        return "".join(res)
+        return "".join(res) 
 
-
-        
-        
-
-
-
-
-        
-
-
-
-
-
+    # 1203. 项目管理 (Sort Items by Groups Respecting Dependencies)
+    def sortItems(self, n: int, m: int, group: List[int], beforeItems: List[List[int]]) -> List[int]:
+        def topo(g: List[List[int]], deg: List[int]) -> list:
+            l = len(deg)
+            q = deque()
+            res = []
+            for i, d in enumerate(deg):
+                if d == 0:
+                    q.append(i)
+            while q:
+                x = q.popleft()
+                res.append(x)
+                for nxt in g[x]:
+                    deg[nxt] -= 1
+                    if deg[nxt] == 0:
+                        q.append(nxt)
+            if len(res) != l:
+                return []
+            return res
+        for i, g in enumerate(group):
+            if g == -1:
+                group[i] = m
+                m += 1
+        g_group = [[] for _ in range(m)]
+        g_item = [[] for _ in range(n)]
+        deg_group = [0] * m
+        deg_item = [0] * n
+        for cur_item, (cur_group, before) in enumerate(zip(group, beforeItems)):
+            for before_item in before:
+                before_group = group[before_item]
+                if before_group != cur_group:
+                    g_group[before_group].append(cur_group)
+                    deg_group[cur_group] += 1
+                g_item[before_item].append(cur_item)
+                deg_item[cur_item] += 1
+        list_group = topo(g_group, deg_group)
+        if len(list_group) == 0:
+            return []
+        list_item = topo(g_item, deg_item)
+        if len(list_item) == 0:
+            return []
+        res = []
+        dic = defaultdict(list)
+        for item in list_item:
+            dic[group[item]].append(item)
+        for g in list_group:
+            res.extend(dic[g])
+        return res
