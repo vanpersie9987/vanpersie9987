@@ -8668,13 +8668,10 @@ public class Leetcode_3 {
         }
         // 初始化group、item 邻接表
         List<Integer>[] groupsAdj = new ArrayList[m];
+        Arrays.setAll(groupsAdj, o -> new ArrayList<>());
         List<Integer>[] itemsAdj = new ArrayList[n];
-        for (int i = 0; i < m; ++i) {
-            groupsAdj[i] = new ArrayList<>();
-        }
-        for (int i = 0; i < n; ++i) {
-            itemsAdj[i] = new ArrayList<>();
-        }
+        Arrays.setAll(itemsAdj, o -> new ArrayList<>());
+   
         // 设置邻接表和入度数组
         int[] groupsInDegrees = new int[m];
         int[] itemsInDegrees = new int[n];
@@ -8686,10 +8683,6 @@ public class Leetcode_3 {
                     groupsAdj[beforeGroup].add(currentGroup);
                     ++groupsInDegrees[currentGroup];
                 }
-            }
-        }
-        for (int i = 0; i < n; ++i) {
-            for (int beforeItem : beforeItems.get(i)) {
                 itemsAdj[beforeItem].add(i);
                 ++itemsInDegrees[i];
             }
