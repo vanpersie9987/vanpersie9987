@@ -4314,5 +4314,23 @@ public class Leetcode_11 {
         return res;
 
     }
+    
+    // 4131. 解密消息 (Decrypt the Message)
+    public String decryptMessage(String s) {
+        StringBuilder res = new StringBuilder();
+        String[] split = s.split(" ");
+        for (String item : split) {
+            if (!res.isEmpty()) {
+                res.append(" ");
+            }
+            int id = item.indexOf("#");
+            int shift = 26 - Integer.parseInt(item.substring(id + 1)) % 26;
+            for (char c : item.substring(0, id).toCharArray()) {
+                res.append((char) (((c - 'a' + shift) % 26) + 'a'));
+            }
+        }
+        return res.toString();
+
+    }
 
 }
