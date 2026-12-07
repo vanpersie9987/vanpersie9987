@@ -4333,4 +4333,25 @@ public class Leetcode_11 {
 
     }
 
+    // 4134. K 步数组模拟 (K-Step Array Simulation)
+    public int[] simulateArray(int[] nums, int k) {
+        int n = nums.length;
+        while (k-- > 0) {
+            int[] update = new int[n];
+            for (int i = 0; i < n; ++i) {
+                int add = 0;
+                if (i + 1 < n && nums[i] <= nums[i + 1]) {
+                    --add;
+                }
+                if (i - 1 >= 0 && nums[i] > nums[i - 1]) {
+                    ++add;
+                }
+                update[i] = nums[i] + add;
+            }
+            nums = update;
+        }
+        return nums;
+
+    }
+
 }
