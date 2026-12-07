@@ -4354,4 +4354,42 @@ public class Leetcode_11 {
 
     }
 
+    // 4135. 到达目标单元格的最少步数 (Minimum Steps to Target Cell)
+    public int minStepsToTarget(int[][] grid, int[] target) {
+        Deque<int[]> q = new ArrayDeque<>();
+        int m = grid.length;
+        int n = grid[0].length;
+        int[][] dis = new int[m][n];
+        for (int[] r : dis) {
+            Arrays.fill(r, -1);
+        }
+        dis[target[0]][target[1]] = 0;
+        q.offer(new int[] { target[0], target[1], 0 });
+        int[][] dirs = { { -1, 0 }, { 0, 1 }, { 1, 0 }, { 0, -1 } };
+        while (!q.isEmpty()) {
+            int[] cur = q.poll();
+            int x = cur[0];
+            int y = cur[1];
+            int step = cur[2];
+            for (int i = 0; i < 4; ++i) {
+                int dx = dirs[i][0];
+                int dy = dirs[i][1];
+                int open = (grid[x][y] >> i) & 1;
+                if (open == 1) {
+                    int nx = x + dx;
+                    int ny = y + dy;
+                    if (nx < 0 || ny < 0 || nx >= m || ny >= n) {
+                        return step + 1;
+                    }
+                    if (dis[nx][ny] == -1) {
+                        dis[nx][ny] = step + 1;
+                        q.offer(new int[] { nx, ny, step + 1 });
+                    }
+                }
+            }
+        }
+        return -1;
+
+    }
+
 }
