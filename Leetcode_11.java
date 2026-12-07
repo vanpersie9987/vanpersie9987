@@ -4296,4 +4296,23 @@ public class Leetcode_11 {
         return memo4127[i][j] = res;
     }
 
+    // 4130. 获得糖果需要的时间 (Time Needed to Receive Candy)
+    public int candyDistribution(int numAdults, int numChildren) {
+        ++numChildren;
+        int res = 0;
+        while (numChildren > 0) {
+            int min_ = Math.min(4, numAdults);
+            numAdults -= min_;
+
+            int add_ = 12 - min_;
+            numChildren -= add_;
+            if (numChildren <= 0) {
+                break;
+            }
+            res += 5;
+        }
+        return res;
+
+    }
+
 }
