@@ -7297,3 +7297,28 @@ class LcaBinaryLifting:
         for g in list_group:
             res.extend(dic[g])
         return res
+
+    # 4130. 获得糖果需要的时间 (Time Needed to Receive Candy)
+    def candyDistribution(self, numAdults: int, numChildren: int) -> int:
+        res = 0
+        numChildren += 1
+        while numAdults or numChildren:
+            if numAdults >= 4 and numChildren >= 8:
+                numAdults -= 4
+                numChildren -= 8
+            elif numAdults >= 4:
+                return res
+            elif numChildren >= 8:
+                add_ = 4 - numAdults
+                numAdults = 0
+                _min = min(8 + add_, numChildren)
+                numChildren -= _min
+            else:
+                return res
+            if numChildren == 0:
+                return res
+            res += 5
+        return res + (numChildren // 12) * 5
+
+
+
