@@ -7302,23 +7302,18 @@ class LcaBinaryLifting:
     def candyDistribution(self, numAdults: int, numChildren: int) -> int:
         res = 0
         numChildren += 1
-        while numAdults or numChildren:
-            if numAdults >= 4 and numChildren >= 8:
-                numAdults -= 4
-                numChildren -= 8
-            elif numAdults >= 4:
-                return res
-            elif numChildren >= 8:
-                add_ = 4 - numAdults
-                numAdults = 0
-                _min = min(8 + add_, numChildren)
-                numChildren -= _min
-            else:
-                return res
+        while numChildren:
+            _min = min(4, numAdults)
+            numAdults -= _min
+            add_ = 12 - _min
+
+            _min = min(add_, numChildren)
+            numChildren -= _min
+            
             if numChildren == 0:
                 return res
             res += 5
-        return res + (numChildren // 12) * 5
+        return res
 
 
 
