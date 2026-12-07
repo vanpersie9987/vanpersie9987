@@ -7342,6 +7342,14 @@ class LcaBinaryLifting:
             k -= 1
         return nums
 
+    def minStepsToTarget(self, grid: list[list[int]], target: list[int]) -> int:
+        m, n = len(grid), len(grid[0])
+        q = deque()
+        dis = [[-1] * n for _ in range(m)]
+        dirs = (-1, 0), (0, 1), (1, 0), (0, -1)
+        q.append((target[0], target[1]))
+
+
 
     
 

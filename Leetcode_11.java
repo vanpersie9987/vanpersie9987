@@ -4364,13 +4364,13 @@ public class Leetcode_11 {
             Arrays.fill(r, -1);
         }
         dis[target[0]][target[1]] = 0;
-        q.offer(new int[] { target[0], target[1], 0 });
+        q.offer(new int[] { target[0], target[1] });
         int[][] dirs = { { -1, 0 }, { 0, 1 }, { 1, 0 }, { 0, -1 } };
         while (!q.isEmpty()) {
             int[] cur = q.poll();
             int x = cur[0];
             int y = cur[1];
-            int step = cur[2];
+            int step = dis[x][y];
             for (int i = 0; i < 4; ++i) {
                 int dx = dirs[i][0];
                 int dy = dirs[i][1];
@@ -4383,7 +4383,7 @@ public class Leetcode_11 {
                     }
                     if (dis[nx][ny] == -1) {
                         dis[nx][ny] = step + 1;
-                        q.offer(new int[] { nx, ny, step + 1 });
+                        q.offer(new int[] { nx, ny });
                     }
                 }
             }
