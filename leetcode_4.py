@@ -50,7 +50,7 @@ from operator import add, is_, le, ne, truediv
 from os import eventfd, lseek, minor, name, pread
 from pickletools import read_uint1
 from queue import PriorityQueue, Queue
-from re import A, L, S, T, X
+from re import A, L, S, T, X, split
 import re
 from socket import NI_NUMERICSERV
 from ssl import VERIFY_X509_TRUSTED_FIRST
@@ -7313,6 +7313,20 @@ class LcaBinaryLifting:
                 return res
             res += 5
         return res
+
+    # 4131. 解密消息 (Decrypt the Message)
+    def decryptMessage(self, s: str) -> str:
+        res = []
+        for x in s.split(" "):
+            if res:
+                res.append(" ")
+            id = x.index("#")
+            shift = 26 - int(x[id + 1 :]) % 26
+            for c in x[:id]:
+               res.append((chr) ((ord(c) - ord('a') + shift) % 26 + ord('a')))
+        return "".join(res)
+
+    
 
 
 
