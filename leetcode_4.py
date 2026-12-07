@@ -7342,12 +7342,28 @@ class LcaBinaryLifting:
             k -= 1
         return nums
 
+    # 4135. 到达目标单元格的最少步数 (Minimum Steps to Target Cell)
     def minStepsToTarget(self, grid: list[list[int]], target: list[int]) -> int:
         m, n = len(grid), len(grid[0])
         q = deque()
         dis = [[-1] * n for _ in range(m)]
+        dis[target[0]][target[1]] = 0
         dirs = (-1, 0), (0, 1), (1, 0), (0, -1)
         q.append((target[0], target[1]))
+        while q:
+            x, y = q.popleft()
+            step = dis[x][y]
+            for i, (dx, dy) in enumerate(dirs):
+                open = (grid[x][y] >> i) & 1 
+                if open:
+                    nx = x + dx
+                    ny = y + dy
+                    if not (0 <= nx < m and 0 <= ny < n):
+                        return step + 1
+                    if dis[nx][ny] == -1:
+                        dis[nx][ny] = step + 1
+                        q.append((nx, ny))
+        return -1
 
 
 
