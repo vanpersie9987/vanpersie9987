@@ -7326,6 +7326,23 @@ class LcaBinaryLifting:
                res.append((chr) ((ord(c) - ord('a') + shift) % 26 + ord('a')))
         return "".join(res)
 
+
+    # 4134. K 步数组模拟 (K-Step Array Simulation)
+    def simulateArray(self, nums: list[int], k: int) -> list[int]:
+        while k:
+            update = nums.copy()
+            for i, x in enumerate(nums):
+                add_ = 0
+                if i + 1 < len(nums) and x <= nums[i + 1]:
+                    add_ -= 1
+                if i - 1 >= 0 and nums[i - 1] < x:
+                    add_ += 1
+                update[i] = x + add_
+            nums = update
+            k -= 1
+        return nums
+
+
     
 
 
