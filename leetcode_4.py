@@ -46,7 +46,7 @@ from logging import _Level, root
 from math import comb, cos, e, fabs, floor, gcd, inf, isqrt, lcm, pi, sqrt, ulp
 from mimetypes import init
 from multiprocessing import dummy, reduction
-from operator import is_, le, ne, truediv
+from operator import add, is_, le, ne, truediv
 from os import eventfd, lseek, minor, name, pread
 from pickletools import read_uint1
 from queue import PriorityQueue, Queue
@@ -7307,8 +7307,7 @@ class LcaBinaryLifting:
             numAdults -= _min
             add_ = 12 - _min
 
-            _min = min(add_, numChildren)
-            numChildren -= _min
+            numChildren = max(0, numChildren - add_)
             
             if numChildren == 0:
                 return res
