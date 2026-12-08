@@ -4228,7 +4228,7 @@ public class Leetcode_11 {
     // 4126. 统计有效的 K 距离字符串数目 (Count Valid K-Distance Strings)
     public int countValidStrings(int n, int k) {
         final int MOD = (int) (1e9 + 7);
-        return (int) (pow4126(26, k) * pow4126(25, n - k) % MOD); 
+        return (int) (pow4126(26, k) * pow4126(25, n - k) % MOD);
     }
 
     private long pow4126(int a, int b) {
@@ -4314,7 +4314,7 @@ public class Leetcode_11 {
         return res;
 
     }
-    
+
     // 4131. 解密消息 (Decrypt the Message)
     public String decryptMessage(String s) {
         StringBuilder res = new StringBuilder();
@@ -4390,6 +4390,82 @@ public class Leetcode_11 {
         }
         return -1;
 
+    }
+
+    // 4136. 使数组变为回文数组的最少操作次数 ( Minimum Operations to Make Array Palindromic)
+    public int minOperations4136(int[] nums) {
+        int id = 0;
+        Map<Integer, Integer> map = new HashMap<>();
+        for (int i = 0; i < nums.length / 2; ++i) {
+            int x1 = nums[i];
+            int x2 = nums[nums.length - i - 1];
+            if (x1 != x2) {
+                if (!map.containsKey(x1)) {
+                    map.put(x1, id++);
+                }
+                if (!map.containsKey(x2)) {
+                    map.put(x2, id++);
+                }
+            }
+        }
+        Union4136 u = new Union4136(id);
+        for (int i = 0; i < nums.length / 2; ++i) {
+            int x1 = nums[i];
+            int x2 = nums[nums.length - i - 1];
+            if (x1 != x2) {
+                u.union(map.get(x1), map.get(x2));
+            }
+        }
+        return id - u.getSize();
+
+    }
+
+    public class Union4136 {
+        private int[] parent;
+        private int[] rank;
+        private int size;
+
+        public Union4136(int n) {
+            this.parent = new int[n];
+            this.rank = new int[n];
+            this.size = n;
+            for (int i = 0; i < n; ++i) {
+                parent[i] = i;
+                rank[i] = 1;
+            }
+        }
+
+        public int getRoot(int x) {
+            if (parent[x] == x) {
+                return x;
+            }
+            return parent[x] = getRoot(parent[x]);
+        }
+
+        public boolean isConnected(int x, int y) {
+            return getRoot(x) == getRoot(y);
+        }
+
+        public void union(int x, int y) {
+            int rootX = getRoot(x);
+            int rootY = getRoot(y);
+            if (rootX == rootY) {
+                return;
+            }
+            --size;
+            if (rank[rootX] < rank[rootY]) {
+                parent[rootX] = rootY;
+            } else {
+                parent[rootY] = rootX;
+                if (rank[rootX] == rank[rootY]) {
+                    ++rank[rootX];
+                }
+            }
+        }
+
+        public int getSize() {
+            return size;
+        }
     }
 
 }
