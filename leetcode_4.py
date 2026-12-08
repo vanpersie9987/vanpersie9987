@@ -7447,6 +7447,34 @@ class LcaBinaryLifting:
                 nums[i], nums[-1] = nums[-1], nums[i]
             break
         return nums
+
+    # 4132. 重新排列有效前缀和 (Valid Prefix Sum Rearrangement)
+    def rearrangeArray(self, nums: list[int], k: int) -> list[int]:
+        n = len(nums)
+        min_i = nums.index(min(nums))
+        nums[min_i], nums[0] = nums[0], nums[min_i]
+
+        max_i = nums.index(max(nums))
+        nums[max_i], nums[-1] = nums[-1], nums[max_i]
+
+        s = 0
+        for i, x in enumerate(nums):
+            s += x
+            if s < k:
+                continue
+            if s == k:
+                if i == n - 1 or nums[0] == nums[n - 1]:
+                    return []
+                if nums[i] == nums[-1]:
+                    nums[i], nums[0] = nums[0], nums[i]
+                nums[i], nums[-1] = nums[-1], nums[i]
+            break
+
+
+
+
+
+    
         
 
 
