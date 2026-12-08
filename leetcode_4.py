@@ -7365,6 +7365,23 @@ class LcaBinaryLifting:
                         q.append((nx, ny))
         return -1
 
+    # 2256. 最小平均差 (Minimum Average Difference)
+    def minimumAverageDifference(self, nums: List[int]) -> int:
+        d = inf
+        res = -1
+        suf = sum(nums)
+        pre = 0
+        for i, x in enumerate(nums):
+            pre += x
+            suf -= x
+            a0 = pre // (i + 1)
+            a1 = suf // (len(nums) - i - 1) if len(nums) - i - 1 else 0
+            if abs(a0 - a1) < d:
+                d = abs(a0 - a1)
+                res = i
+        return res
+
+
 
 
     
