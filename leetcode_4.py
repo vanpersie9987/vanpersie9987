@@ -7429,6 +7429,24 @@ class LcaBinaryLifting:
             if x1 != x2:
                 u.union(d[x1], d[x2])
         return id - u.get_size()
+
+    # 4132. 重新排列有效前缀和 (Valid Prefix Sum Rearrangement)
+    def rearrangeArray(self, nums: list[int], k: int) -> list[int]:
+        nums.sort()
+        n = len(nums)
+        s = 0
+        for i, x in enumerate(nums):
+            s += x
+            if s < k:
+                continue
+            if s == k:
+                if i == n - 1 or nums[0] == nums[n - 1]:
+                    return []
+                if nums[i] == nums[-1]:
+                    nums[i], nums[0] = nums[0], nums[i]
+                nums[i], nums[-1] = nums[-1], nums[i]
+            break
+        return nums
         
 
 
