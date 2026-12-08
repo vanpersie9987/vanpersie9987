@@ -7381,6 +7381,57 @@ class LcaBinaryLifting:
                 res = i
         return res
 
+    # 4136. 使数组变为回文数组的最少操作次数 ( Minimum Operations to Make Array Palindromic)
+    def minOperations(self, nums: list[int]) -> int:
+        class union:
+            def __init__(self, n: int):
+                self.parent = [i for i in range(n)]
+                self.rank = [1] * n
+                self.size = n
+
+            def get_root(self, p: int) -> int:
+                if self.parent[p] == p:
+                    return p
+                self.parent[p] = self.get_root(self.parent[p])
+                return self.parent[p]
+
+            def union(self, p1: int, p2: int):
+                r1 = self.get_root(p1)
+                r2 = self.get_root(p2)
+                if r1 == r2:
+                    return
+                if r1 < r2:
+                    self.parent[r1] = r2
+                else:
+                    self.parent[r2] = r1
+                    if self.rank[r1] == self.rank[r2]:
+                        self.rank[r2] += 1
+                self.size -= 1
+                
+            def get_size(self) -> int:
+                return self.size
+        id = 0
+        d = defaultdict(int)
+        for i in range(len(nums) // 2):
+            x1 = nums[i]
+            x2 = nums[len(nums) - i - 1]
+            if x1 != x2:
+                if x1 not in d:
+                    d[x1] = id
+                    id += 1
+                if x2 not in d:
+                    d[x2] = id
+                    id += 1
+        u = union(id)
+        for i in range(len(nums) // 2):
+            x1 = nums[i]
+            x2 = nums[len(nums) - i - 1]
+            if x1 != x2:
+                u.union(d[x1], d[x2])
+        return id - u.get_size()
+        
+
+
 
 
 
