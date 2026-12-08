@@ -4497,4 +4497,59 @@ public class Leetcode_11 {
 
     }
 
+    // 4132. 重新排列有效前缀和 (Valid Prefix Sum Rearrangement)
+    public int[] rearrangeArray2(int[] nums, long k) {
+        int n = nums.length;
+        int min_i = -1;
+        long mn = Long.MAX_VALUE;
+        for (int i = 0; i < n; ++i) {
+            if (nums[i] < mn) {
+                mn = nums[i];
+                min_i = i;
+            }
+        }
+
+        int tmp = nums[0];
+        nums[0] = nums[min_i];
+        nums[min_i] = tmp;
+
+        int max_i = -1;
+        long mx = 0L;
+
+        for (int i = 0; i < n; ++i) {
+            if (nums[i] > mx) {
+                mx = nums[i];
+                max_i = i;
+            }
+        }
+
+        tmp = nums[n - 1];
+        nums[n - 1] = nums[max_i];
+        nums[max_i] = tmp;
+
+        long s = 0L;
+        for (int i = 0; i < n; ++i) {
+            s += nums[i];
+            if (s < k) {
+                continue;
+            }
+            if (s == k) {
+                if (i == n - 1 || nums[0] == nums[n - 1]) {
+                    return new int[0];
+                }
+                if (nums[i] == nums[n - 1]) {
+                    tmp = nums[0];
+                    nums[0] = nums[i];
+                    nums[i] = tmp;
+                }
+                tmp = nums[i];
+                nums[i] = nums[n - 1];
+                nums[n - 1] = tmp;
+            }
+            break;
+        }
+        return nums;
+
+    }
+
 }
