@@ -7479,11 +7479,7 @@ class LcaBinaryLifting:
         for k, v in mappings:
             d[k].add(v)
         n, m = len(s), len(sub)
-        for i in range(n - m + 1):
-            if s[i] == sub[0] or s[i] in d[sub[0]]:
-                if check(i + 1):
-                    return True
-        return False
+        return any((x == sub[0] or x in d[sub[0]]) and check(i + 1) for i, x in enumerate(s[:n - m + 1]))
 
 
 
