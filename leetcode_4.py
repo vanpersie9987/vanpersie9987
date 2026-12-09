@@ -7473,13 +7473,9 @@ class LcaBinaryLifting:
     # 2301. 替换字符后匹配 (Match Substring After Replacement)
     def matchReplacement(self, s: str, sub: str, mappings: list[list[str]]) -> bool:
         def check(start: int) -> bool:
-            i = start
-            j = 1
-            while j < m:
-                if s[i] != sub[j] and s[i] not in d[sub[j]]:
+            for x, y in zip(s[start:], sub[1:]):
+                if x != y and x not in d[y]:
                     return False
-                i += 1
-                j += 1
             return True
 
         d = defaultdict(set)
