@@ -7470,6 +7470,28 @@ class LcaBinaryLifting:
                 nums[i], nums[-1] = nums[-1], nums[i]
             break
 
+    # 2301. 替换字符后匹配 (Match Substring After Replacement)
+    def matchReplacement(self, s: str, sub: str, mappings: list[list[str]]) -> bool:
+        def check(start: int) -> bool:
+            i = start
+            j = 1
+            while j < m:
+                if s[i] != sub[j] and s[i] not in d[sub[j]]:
+                    return False
+                i += 1
+                j += 1
+            return True
+
+        d = defaultdict(set)
+        for k, v in mappings:
+            d[k].add(v)
+        n, m = len(s), len(sub)
+        for i in range(n - m + 1):
+            if s[i] == sub[0] or s[i] in d[sub[0]]:
+                if check(i + 1):
+                    return True
+        return False
+
 
 
 
