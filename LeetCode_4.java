@@ -1430,20 +1430,20 @@ public class LeetCode_4 {
 
     }
 
-    // 6092. 替换数组中的元素
+    // 2295. 替换数组中的元素 (Replace Elements in an Array)
     public int[] arrayChange(int[] nums, int[][] operations) {
         Map<Integer, Integer> map = new HashMap<>();
-        for (int i = 0; i < nums.length; ++i) {
+        int n = nums.length;
+        for (int i = 0; i < n; ++i) {
             map.put(nums[i], i);
         }
-        for (int[] operation : operations) {
-            int index = map.remove(operation[0]);
-            map.put(operation[1], index);
+        for (int[] op : operations) {
+            int index = map.remove(op[0]);
+            map.put(op[1], index);
         }
-        int[] res = new int[nums.length];
+        int[] res = new int[n];
         for (Map.Entry<Integer, Integer> entry : map.entrySet()) {
-            int index = entry.getValue();
-            res[index] = entry.getKey();
+            res[entry.getValue()] = entry.getKey();
         }
         return res;
 
