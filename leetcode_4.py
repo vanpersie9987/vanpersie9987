@@ -7124,7 +7124,6 @@ class LcaBinaryLifting:
             self.discount = discount
             self.cnt = 0
 
-
         def getBill(self, product: list[int], amount: list[int]) -> float:
             self.cnt = (self.cnt + 1) % self.n
             s = sum(self.d[p] * a for p, a in zip(product, amount))
@@ -7162,14 +7161,14 @@ class LcaBinaryLifting:
 
     # 4127. 最大广告牌收益 (Maximum Billboard Revenue)
     def maxRevenue(self, positions: list[int], revenue: list[int], gap: int, boost: int) -> int:
-        
+
         @cache
         def dfs(i: int, j: int) -> int:
             if i < 0:
                 return 0
             # 不选
             res = dfs(i - 1, j)
-            
+
             # 选
             if j == 0 or j == 2:
                 res = max(res, dfs(a[i], j) + revenue[i])
@@ -7308,7 +7307,7 @@ class LcaBinaryLifting:
             add_ = 12 - _min
 
             numChildren = max(0, numChildren - add_)
-            
+
             if numChildren == 0:
                 return res
             res += 5
@@ -7323,9 +7322,8 @@ class LcaBinaryLifting:
             id = x.index("#")
             shift = 26 - int(x[id + 1 :]) % 26
             for c in x[:id]:
-               res.append((chr) ((ord(c) - ord('a') + shift) % 26 + ord('a')))
+                res.append((chr) ((ord(c) - ord('a') + shift) % 26 + ord('a')))
         return "".join(res)
-
 
     # 4134. K 步数组模拟 (K-Step Array Simulation)
     def simulateArray(self, nums: list[int], k: int) -> list[int]:
@@ -7407,7 +7405,7 @@ class LcaBinaryLifting:
                     if self.rank[r1] == self.rank[r2]:
                         self.rank[r2] += 1
                 self.size -= 1
-                
+
             def get_size(self) -> int:
                 return self.size
         id = 0
@@ -7481,18 +7479,16 @@ class LcaBinaryLifting:
         n, m = len(s), len(sub)
         return any((x == sub[0] or x in d[sub[0]]) and check(i + 1) for i, x in enumerate(s[:n - m + 1]))
 
-
-
-
-
-    
-        
-
-
-
-
-
-    
-
-
-
+    # 2295. 替换数组中的元素 (Replace Elements in an Array)
+    def arrayChange(self, nums: list[int], operations: list[list[int]]) -> list[int]:
+        d = defaultdict(int)
+        for i, x in enumerate(nums):
+            d[x] = i
+        for x, y in operations:
+            id = d[x]
+            del d[x]
+            d[y] = id
+        res = [0] * len(nums)
+        for k, v in d.items():
+            res[v] = k
+        return res
