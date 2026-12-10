@@ -7116,7 +7116,9 @@ class LcaBinaryLifting:
     # 1357. 每隔 n 个顾客打折 (Apply Discount Every n Orders)
     class Cashier:
 
-        def __init__(self, n: int, discount: int, products: list[int], prices: list[int]):
+        def __init__(
+            self, n: int, discount: int, products: list[int], prices: list[int]
+        ):
             self.d = defaultdict(int)
             for prod, price in zip(products, prices):
                 self.d[prod] = price
@@ -7160,7 +7162,9 @@ class LcaBinaryLifting:
         return POW_26[k] * POW_25[n - k] % MOD
 
     # 4127. 最大广告牌收益 (Maximum Billboard Revenue)
-    def maxRevenue(self, positions: list[int], revenue: list[int], gap: int, boost: int) -> int:
+    def maxRevenue(
+        self, positions: list[int], revenue: list[int], gap: int, boost: int
+    ) -> int:
 
         @cache
         def dfs(i: int, j: int) -> int:
@@ -7175,6 +7179,7 @@ class LcaBinaryLifting:
             if j == 0 or j == 1:
                 res = max(res, dfs(a_2[i], j + 1) + revenue[i] * max(1, j * boost))
             return res
+
         n = len(positions)
         a = [-1] * n
         a_2 = [-1] * n
@@ -7202,7 +7207,15 @@ class LcaBinaryLifting:
         right = 20**9
         while left <= right:
             mid = left + ((right - left) >> 1)
-            cnt = mid // a + mid // b + mid // c - mid // lcm_ab - mid // lcm_bc - mid // lcm_ac + mid // lcm_abc
+            cnt = (
+                mid // a
+                + mid // b
+                + mid // c
+                - mid // lcm_ab
+                - mid // lcm_bc
+                - mid // lcm_ac
+                + mid // lcm_abc
+            )
             if cnt >= n:
                 right = mid - 1
             else:
@@ -7231,6 +7244,7 @@ class LcaBinaryLifting:
                     self.parent[r2] = r1
                     if self.rank[r1] == self.rank[r2]:
                         self.rank[r2] += 1
+
         n = len(s)
         u = union(n)
         for x, y in pairs:
@@ -7246,10 +7260,12 @@ class LcaBinaryLifting:
             r = u.get_root(i)
             _l = d[r]
             res.append(s[_l.pop(0)])
-        return "".join(res) 
+        return "".join(res)
 
     # 1203. 项目管理 (Sort Items by Groups Respecting Dependencies)
-    def sortItems(self, n: int, m: int, group: List[int], beforeItems: List[List[int]]) -> List[int]:
+    def sortItems(
+        self, n: int, m: int, group: List[int], beforeItems: List[List[int]]
+    ) -> List[int]:
         def topo(g: List[List[int]], deg: List[int]) -> list:
             l = len(deg)
             q = deque()
@@ -7267,6 +7283,7 @@ class LcaBinaryLifting:
             if len(res) != l:
                 return []
             return res
+
         for i, g in enumerate(group):
             if g == -1:
                 group[i] = m
@@ -7322,7 +7339,7 @@ class LcaBinaryLifting:
             id = x.index("#")
             shift = 26 - int(x[id + 1 :]) % 26
             for c in x[:id]:
-                res.append((chr) ((ord(c) - ord('a') + shift) % 26 + ord('a')))
+                res.append((chr)((ord(c) - ord("a") + shift) % 26 + ord("a")))
         return "".join(res)
 
     # 4134. K 步数组模拟 (K-Step Array Simulation)
@@ -7352,7 +7369,7 @@ class LcaBinaryLifting:
             x, y = q.popleft()
             step = dis[x][y]
             for i, (dx, dy) in enumerate(dirs):
-                open = (grid[x][y] >> i) & 1 
+                open = (grid[x][y] >> i) & 1
                 if open:
                     nx = x + dx
                     ny = y + dy
@@ -7408,6 +7425,7 @@ class LcaBinaryLifting:
 
             def get_size(self) -> int:
                 return self.size
+
         id = 0
         d = defaultdict(int)
         for i in range(len(nums) // 2):
@@ -7477,7 +7495,10 @@ class LcaBinaryLifting:
         for k, v in mappings:
             d[k].add(v)
         n, m = len(s), len(sub)
-        return any((x == sub[0] or x in d[sub[0]]) and check(i + 1) for i, x in enumerate(s[:n - m + 1]))
+        return any(
+            (x == sub[0] or x in d[sub[0]]) and check(i + 1)
+            for i, x in enumerate(s[: n - m + 1])
+        )
 
     # 2295. 替换数组中的元素 (Replace Elements in an Array)
     def arrayChange(self, nums: list[int], operations: list[list[int]]) -> list[int]:
