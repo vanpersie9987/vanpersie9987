@@ -7513,3 +7513,13 @@ class LcaBinaryLifting:
         for k, v in d.items():
             res[v] = k
         return res
+
+    # 1844. 将所有数字用字符替换 (Replace All Digits with Characters)
+    def replaceDigits(self, s: str) -> str:
+        res = []
+        for i, x in enumerate(s):
+            if x.isdigit():
+                res.append((chr)(ord(s[i - 1]) + int(x)))
+            else:
+                res.append(x)
+        return "".join(res)
