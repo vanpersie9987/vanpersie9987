@@ -7572,6 +7572,7 @@ class LcaBinaryLifting:
 
     # 4142. 最小平衡分割点 (Smallest Balanced Split Queries)
     def balancedSplits(self, s: str, queries: list[str]) -> list[int]:
+        @cache #最多仅有26*26种可能，但最多会查询10**5次，故加缓存可避免重复运算
         def check(w: int) -> int:
             left = 0
             right = n - 1
