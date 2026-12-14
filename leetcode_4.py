@@ -7540,7 +7540,7 @@ class LcaBinaryLifting:
         res = 0
         for _l in dic.values():
             j = 0
-            for i, x in enumerate(_l):
+            for x in _l:
                 while x - _l[j] >= d:
                     j += 1
                 res += j

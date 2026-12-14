@@ -4557,4 +4557,30 @@ public class Leetcode_11 {
         return (nums.length + 1) / 2;
     }
 
+    // 4140. 统计数位和相等且满足下标间距的数对 (Count Pairs With Equal Digit Sum and Index Gap)
+    public long countPairs(int[] nums, int d) {
+        Map<Integer, List<Integer>> map = new HashMap<>();
+        for (int i = 0; i < nums.length; ++i) {
+            int s = 0;
+            int x = nums[i];
+            while (x != 0) {
+                s += x % 10;
+                x /= 10;
+            }
+            map.computeIfAbsent(s, o -> new ArrayList<>()).add(i);
+        }
+        long res = 0L;
+        for (List<Integer> list : map.values()) {
+            int j = 0;
+            for (int x : list) {
+                while (x - list.get(j) >= d) {
+                    ++j;
+                }
+                res += j;
+            }
+        }
+        return res;
+
+    }
+
 }
