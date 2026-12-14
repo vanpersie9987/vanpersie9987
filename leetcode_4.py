@@ -7527,3 +7527,23 @@ class LcaBinaryLifting:
     # 4139. 质数差的最长子序列 I (Longest Subsequence With Prime Differences I)
     def longestGoodSubsequence(self, nums: list[int]) -> int:
         return (len(nums) + 1) // 2
+
+    # 4140. 统计数位和相等且满足下标间距的数对 (Count Pairs With Equal Digit Sum and Index Gap)
+    def countPairs(self, nums: list[int], d: int) -> int:
+        dic = defaultdict(list)
+        for i, x in enumerate(nums):
+            s = 0
+            while x:
+                x, m = divmod(x, 10)
+                s += m
+            dic[s].append(i)
+        res = 0
+        for _l in dic.values():
+            j = 0
+            for i, x in enumerate(_l):
+                while x - _l[j] >= d:
+                    j += 1
+                res += j
+        return res
+
+
