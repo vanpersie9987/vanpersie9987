@@ -4613,4 +4613,49 @@ public class Leetcode_11 {
         }
         return ans;
     }
+
+    // 4142. 最小平衡分割点 (Smallest Balanced Split Queries)
+    public int[] balancedSplits(String s, String[] queries) {
+        int n = s.length();
+        int[] pre = new int[n];
+        int mask = 0;
+        for (int i = 0; i < n; ++i) {
+            mask |= 1 << (s.charAt(i) - 'a');
+            pre[i] = mask;
+        }
+        mask = 0;
+        int[] suf = new int[n + 1];
+        for (int i = n - 1; i >= 0; --i) {
+            mask |= 1 << (s.charAt(i) - 'a');
+            suf[i] = mask;
+        }
+        int[] res = new int[queries.length];
+        for (int i = 0; i < queries.length; ++i) {
+            int l = queries[i].charAt(1) - 'a';
+            int lw = (1 << (l + 1)) - 1;
+            int r = queries[i].charAt(0) - 'a';
+            int rw = (1 << r) - 1;
+            int w = rw ^ lw;
+            res[i] = check4142(w, pre, suf);
+        }
+        return res;
+
+    }
+
+    private int check4142(int w, int[] pre, int[] suf) {
+        int left = 0;
+        int right = pre.length - 1;
+        while (left <= right) {
+            int mid = left + ((right - left) >> 1);
+            if (Integer.bitCount(pre[mid] & w) >= Integer.bitCount(suf[mid + 1] & w)) {
+                right = mid - 1;
+            } else {
+                left = mid + 1;
+            }
+        }
+        if (right + 1 < pre.length && Integer.bitCount(pre[right + 1] & w) == Integer.bitCount(suf[right + 2] & w)) {
+            return right + 1;
+        }
+        return -1;
+    }
 }
