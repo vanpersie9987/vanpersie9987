@@ -4552,4 +4552,9 @@ public class Leetcode_11 {
 
     }
 
+    // 4139. 质数差的最长子序列 I (Longest Subsequence With Prime Differences I)
+    public int longestGoodSubsequence(int[] nums) {
+        return (nums.length + 1) / 2;
+    }
+
 }
