@@ -4584,7 +4584,7 @@ public class Leetcode_11 {
     }
 
     // 4141. 质数差的最长子序列 II (Longest Subsequence With Prime Differences II)
-    public int longestGoodSubsequence(int[] nums) {
+    public int longestGoodSubsequence4141(int[] nums) {
         // 把下面代码放在构造方法中只初始化一次可通过
         int MX = 10_000_001;
         boolean[] isPrime = new boolean[MX];
