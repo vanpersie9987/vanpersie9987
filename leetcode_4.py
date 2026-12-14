@@ -7546,4 +7546,28 @@ class LcaBinaryLifting:
                 res += j
         return res
 
+    # 4141. 质数差的最长子序列 II (Longest Subsequence With Prime Differences II)
+    def longestGoodSubsequence(self, nums: list[int]) -> int:
+        @cache
+        def dfs(i: int, j: int) -> int:
+            if i == n:
+                return 0
+            res = dfs(i + 1, j)
+            if j == -1 or is_prime[abs(nums[j] - nums[i])]:
+                res = max(res, dfs(i + 1, i) + 1)
+            return res
+        n = len(nums)
+        # 把下面代码放在class外部可通过
+        MX = 10**7
+        is_prime = [True] * MX
+        is_prime[0] = is_prime[1] = False
+        for i in range(2, MX):
+            if is_prime[i]:
+                for j in range(i * i, MX, i):
+                    is_prime[j] = False
+        # 把上面代码放在class外部可通过
+        res = dfs(0, -1)
+        dfs.cache_clear()
+        return res
+
 
