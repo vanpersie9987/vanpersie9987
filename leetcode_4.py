@@ -7570,4 +7570,37 @@ class LcaBinaryLifting:
         dfs.cache_clear()
         return res
 
+    # 4142. 最小平衡分割点 (Smallest Balanced Split Queries)
+    def balancedSplits(self, s: str, queries: list[str]) -> list[int]:
+        def check(w: int) -> int:
+            left = 0
+            right = n - 1
+            while left <= right:
+                mid = left + ((right - left) >> 1)
+                if (pre[mid] & w).bit_count() >= (suf[mid + 1] & w).bit_count():
+                    right = mid - 1
+                else:
+                    left = mid + 1
+            if right + 1 < n and (pre[right + 1] & w).bit_count() == (suf[right + 2] & w).bit_count():
+                return right + 1
+            return -1
+        n = len(s)
+        pre = [0] * n
+        _mask = 0
+        for i, x in enumerate(s):
+            _mask |= 1 << (ord(x) - ord('a'))
+            pre[i] = _mask
+        suf = [0] * (n + 1)
+        _mask = 0
+        for i in range(n - 1, -1, -1):
+            _mask |= 1 << (ord(s[i]) - ord('a'))
+            suf[i] = _mask
+        res = []
+        for l, r in queries:
+            lw = (1 << (ord(r) - ord('a') + 1)) - 1
+            rw = (1 << (ord(l) - ord('a'))) - 1
+            w = lw ^ rw
+            res.append(check(w))
+        return res
+
 
