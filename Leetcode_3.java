@@ -3079,15 +3079,11 @@ public class Leetcode_3 {
         int mx_i = i;
         int mx_j = j;
         if (i + 1 < land.length && land[i + 1][j] == 1) {
-            int[] cur = dfs1992(land, i + 1, j);
-            mx_i = Math.max(mx_i, cur[0]);
-            mx_j = Math.max(mx_j, cur[1]);
+            mx_i = dfs1992(land, i + 1, j)[0];
         }
 
         if (j + 1 < land[0].length && land[i][j + 1] == 1) {
-            int[] cur = dfs1992(land, i, j + 1);
-            mx_i = Math.max(mx_i, cur[0]);
-            mx_j = Math.max(mx_j, cur[1]);
+            mx_j = dfs1992(land, i, j + 1)[1];
         }
         return new int[] { mx_i, mx_j };
     }
@@ -8640,7 +8636,7 @@ public class Leetcode_3 {
         Arrays.setAll(groupsAdj, o -> new ArrayList<>());
         List<Integer>[] itemsAdj = new ArrayList[n];
         Arrays.setAll(itemsAdj, o -> new ArrayList<>());
-   
+
         // 设置邻接表和入度数组
         int[] groupsInDegrees = new int[m];
         int[] itemsInDegrees = new int[n];
