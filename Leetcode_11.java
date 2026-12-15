@@ -4630,7 +4630,8 @@ public class Leetcode_11 {
             suf[i] = mask;
         }
         // 最多仅有26*26种可能，但最多会查询10**5次，加缓存可避免重复运算
-        Map<Integer, Integer> memo = new HashMap<>();
+        int[] memo = new int[676];
+        Arrays.fill(memo, n);
         int[] res = new int[queries.length];
         for (int i = 0; i < queries.length; ++i) {
             int l = queries[i].charAt(1) - 'a';
@@ -4638,10 +4639,10 @@ public class Leetcode_11 {
             int r = queries[i].charAt(0) - 'a';
             int rw = (1 << r) - 1;
             int w = rw ^ lw;
-            if (!memo.containsKey(w)) {
-                memo.put(w, check4142(w, pre, suf));
+            if (memo[r * 26 + l] == n) {
+                memo[r * 26 + l] = check4142(w, pre, suf);
             }
-            res[i] = memo.get(w);
+            res[i] = memo[r * 26 + l];
         }
         return res;
 
