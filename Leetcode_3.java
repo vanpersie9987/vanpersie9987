@@ -3059,68 +3059,37 @@ public class Leetcode_3 {
 
     // 1992. 找到所有的农场组 (Find All Groups of Farmland)
     public int[][] findFarmland(int[][] land) {
-        int m = land.length;
-        int n = land[0].length;
-        List<int[]> list = new ArrayList<>();
-        for (int i = 0; i < m; ++i) {
-            for (int j = 0; j < n; ++j) {
-                if (land[i][j] == 0) {
-                    continue;
-                }
-                int row = i;
-                int col = j;
-                while (row + 1 < m && land[row + 1][j] == 1) {
-                    ++row;
-                }
-                while (col + 1 < n && land[i][col + 1] == 1) {
-                    ++col;
-                }
-
-                list.add(new int[] { i, j, row, col });
-                for (int k = i; k <= row; ++k) {
-                    for (int l = j; l <= col; ++l) {
-                        land[k][l] = 0;
-                    }
-                }
-            }
-        }
-        return list.toArray(new int[list.size()][]);
-
-    }
-
-    // 1992. 找到所有的农场组 (Find All Groups of Farmland) --bfs
-    public int[][] findFarmland2(int[][] land) {
-        int[][] directions = { { 0, 1 }, { 1, 0 } };
         List<int[]> res = new ArrayList<>();
         int m = land.length;
         int n = land[0].length;
         for (int i = 0; i < m; ++i) {
             for (int j = 0; j < n; ++j) {
                 if (land[i][j] == 1) {
-                    land[i][j] = 0;
-                    Queue<int[]> queue = new LinkedList<>();
-                    int endX = i;
-                    int endY = j;
-                    queue.offer(new int[] { i, j });
-                    while (!queue.isEmpty()) {
-                        int[] cur = queue.poll();
-                        endX = cur[0];
-                        endY = cur[1];
-                        for (int[] direction : directions) {
-                            int nx = endX + direction[0];
-                            int ny = endY + direction[1];
-                            if (nx >= 0 && nx < m && ny >= 0 && ny < n && land[nx][ny] == 1) {
-                                land[nx][ny] = 0;
-                                queue.offer(new int[] { nx, ny });
-                            }
-                        }
-                    }
-                    res.add(new int[] { i, j, endX, endY });
+                    int[] mx = dfs1992(land, i, j);
+                    res.add(new int[] { i, j, mx[0], mx[1] });
                 }
             }
         }
         return res.toArray(new int[0][]);
 
+    }
+
+    private int[] dfs1992(int[][] land, int i, int j) {
+        land[i][j] = 0;
+        int mx_i = i;
+        int mx_j = j;
+        if (i + 1 < land.length && land[i + 1][j] == 1) {
+            int[] cur = dfs1992(land, i + 1, j);
+            mx_i = Math.max(mx_i, cur[0]);
+            mx_j = Math.max(mx_j, cur[1]);
+        }
+
+        if (j + 1 < land[0].length && land[i][j + 1] == 1) {
+            int[] cur = dfs1992(land, i, j + 1);
+            mx_i = Math.max(mx_i, cur[0]);
+            mx_j = Math.max(mx_j, cur[1]);
+        }
+        return new int[] { mx_i, mx_j };
     }
 
     // 417. 太平洋大西洋水流问题 (Pacific Atlantic Water Flow) --bfs
