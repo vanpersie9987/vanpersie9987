@@ -7604,4 +7604,24 @@ class LcaBinaryLifting:
             res.append(check(w))
         return res
 
+    # 1992. 找到所有的农场组 (Find All Groups of Farmland)
+    def findFarmland(self, land: list[list[int]]) -> list[list[int]]:
+        def dfs(i: int, j: int):
+            land[i][j] = 0
+            nonlocal mx_x, mx_y
+            mx_x = max(mx_x, i)
+            mx_y = max(mx_y, j)
+            if i + 1 < m and land[i + 1][j] == 1:
+                dfs(i + 1, j)
+            if j + 1 < n and land[i][j + 1] == 1:
+                dfs(i, j + 1)
+        m, n = len(land), len(land[0])
+        res = []
+        for i, row in enumerate(land):
+            for j, x in enumerate(row):
+                if x == 1:
+                    mx_x, mx_y = -1, -1
+                    dfs(i, j)
+                    res.append((i, j, mx_x, mx_y))
+        return res
 
