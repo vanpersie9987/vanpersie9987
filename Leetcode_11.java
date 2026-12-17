@@ -21,6 +21,8 @@ import java.util.TreeSet;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
+import javax.sound.midi.Sequence;
+
 @SuppressWarnings("unchecked")
 public class Leetcode_11 {
     public static void main(String[] args) {
@@ -4664,4 +4666,59 @@ public class Leetcode_11 {
         }
         return -1;
     }
+
+    // 3872. 替换最多一个元素后的最长等差子数组 (Longest Arithmetic Sequence After Changing At Most One Element)
+    public int longestArithmetic(int[] nums) {
+        int n = nums.length;
+        if (n <= 3) {
+            return n;
+        }
+        int[] left = new int[n];
+        for (int i = 0; i < n; ++i) {
+            if (i <= 1) {
+                left[i] = i + 1;
+            } else if (nums[i] - nums[i - 1] == nums[i - 1] - nums[i - 2]) {
+                left[i] = left[i - 1] + 1;
+            } else {
+                left[i] = 2;
+            }
+        }
+        if (left[n - 1] == n) {
+            return n;
+        }
+        int[] right = new int[n];
+        for (int i = n - 1; i >= 0; --i) {
+            if (i >= n - 2) {
+                right[i] = n - i;
+            } else if (nums[i + 1] - nums[i] == nums[i + 2] - nums[i + 1]) {
+                right[i] = right[i + 1] + 1;
+            } else {
+                right[i] = 2;
+            }
+        }
+        int res = 0;
+        for (int i = 0; i < n; ++i) {
+            res = Math.max(res, left[i] + 1);
+            res = Math.max(res, right[i] + 1);
+            if (i == 0 || i == n - 1) {
+                continue;
+            }
+            int d2 = nums[i + 1] - nums[i - 1];
+            if (d2 % 2 != 0) {
+                continue;
+            }
+
+            boolean okLeft = i > 1 && nums[i - 1] - nums[i - 2] == d2 / 2;
+            boolean okRight = i < n - 2 && nums[i + 2] - nums[i + 1] == d2 / 2;
+            if (okLeft && okRight) {
+                res = Math.max(res, left[i - 1] + right[i + 1] + 1);
+            } else if (okLeft) {
+                res = Math.max(res, left[i - 1] + 2);
+            } else if (okRight) {
+                res = Math.max(res, right[i + 1] + 2);
+            }
+        }
+        return res;
+    }
+
 }
