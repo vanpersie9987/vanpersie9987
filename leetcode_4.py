@@ -7623,3 +7623,46 @@ class LcaBinaryLifting:
                     res.append((i, j, cur[0], cur[1]))
         return res
 
+    # 3872. 替换最多一个元素后的最长等差子数组 (Longest Arithmetic Sequence After Changing At Most One Element)
+    def longestArithmetic(self, nums: List[int]) -> int:
+        n = len(nums)
+        if n <= 3:
+            return n
+        pre = [0] * n
+        for i in range(n):
+            if i <= 1:
+                pre[i] = i + 1
+            elif nums[i] - nums[i - 1] == nums[i - 1] - nums[i - 2]:
+                pre[i] = pre[i - 1] + 1
+            else:
+                pre[i] = 2
+        if pre[-1] == n:
+            return n
+        suf = [0] * n
+        for i in range(n - 1, -1, -1):
+            if i >= n - 2:
+                suf[i] = n - i
+            elif nums[i + 2] - nums[i + 1] == nums[i + 1] - nums[i]:
+                suf[i] = suf[i + 1] + 1
+            else:
+                suf[i] = 2
+        res = 0
+        for i in range(n):
+            res = max(res, pre[i] + 1, suf[i] + 1)
+            if i == 0 or i == n - 1:
+                continue
+            d2 = nums[i + 1] - nums[i - 1]
+            if d2 % 2:
+                continue
+            ok_left = i > 1 and nums[i - 1] - nums[i - 2] == d2 // 2
+            ok_right = i < n - 2 and nums[i + 2] - nums[i + 1] == d2 // 2
+            if ok_left and ok_right:
+                res = max(res, pre[i - 1] + suf[i + 1] + 1)
+            elif ok_left:
+                res = max(res, pre[i - 1] + 2)
+            elif ok_right:
+                res = max(res, suf[i + 1] + 2)
+        return res
+
+
+
