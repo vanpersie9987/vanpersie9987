@@ -7664,5 +7664,19 @@ class LcaBinaryLifting:
                 res = max(res, suf[i + 1] + 2)
         return res
 
-
-
+    # 1961. 检查字符串是否为数组前缀 (Check If String Is a Prefix of Array)
+    def isPrefixString(self, s: str, words: list[str]) -> bool:
+        i, j = 0, 0
+        n, m = len(s), len(words)
+        while i < n and j < m:
+            word = words[j]
+            k = 0
+            while i < n and k < len(word):
+                if s[i] != word[k]:
+                    return False
+                i += 1
+                k += 1
+            if i == n:
+                return k == len(word)
+            j += 1
+        return i == n
