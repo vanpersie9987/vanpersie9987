@@ -3987,11 +3987,10 @@ public class LeetCode_2 {
       char[] chars = s.toCharArray();
       for (String word : words) {
          for (char c : word.toCharArray()) {
-            if (index < chars.length && chars[index] == c) {
-               ++index;
-            } else {
+            if (index == chars.length || chars[index] != c) {
                return false;
             }
+            ++index;
          }
          if (index == chars.length) {
             return true;
