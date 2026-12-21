@@ -7556,6 +7556,7 @@ class LcaBinaryLifting:
             if j == -1 or is_prime[abs(nums[j] - nums[i])]:
                 res = max(res, dfs(i + 1, i) + 1)
             return res
+
         n = len(nums)
         # 把下面代码放在class外部可通过
         MX = 10**7
@@ -7572,7 +7573,7 @@ class LcaBinaryLifting:
 
     # 4142. 最小平衡分割点 (Smallest Balanced Split Queries)
     def balancedSplits(self, s: str, queries: list[str]) -> list[int]:
-        @cache #最多仅有26*26种可能，但最多会查询10**5次，加缓存可避免重复运算
+        @cache  # 最多仅有26*26种可能，但最多会查询10**5次，加缓存可避免重复运算
         def check(w: int) -> int:
             left = 0
             right = n - 1
@@ -7582,24 +7583,28 @@ class LcaBinaryLifting:
                     right = mid - 1
                 else:
                     left = mid + 1
-            if right + 1 < n and (pre[right + 1] & w).bit_count() == (suf[right + 2] & w).bit_count():
+            if (
+                right + 1 < n
+                and (pre[right + 1] & w).bit_count() == (suf[right + 2] & w).bit_count()
+            ):
                 return right + 1
             return -1
+
         n = len(s)
         pre = [0] * n
         _mask = 0
         for i, x in enumerate(s):
-            _mask |= 1 << (ord(x) - ord('a'))
+            _mask |= 1 << (ord(x) - ord("a"))
             pre[i] = _mask
         suf = [0] * (n + 1)
         _mask = 0
         for i in range(n - 1, -1, -1):
-            _mask |= 1 << (ord(s[i]) - ord('a'))
+            _mask |= 1 << (ord(s[i]) - ord("a"))
             suf[i] = _mask
         res = []
         for l, r in queries:
-            lw = (1 << (ord(r) - ord('a') + 1)) - 1
-            rw = (1 << (ord(l) - ord('a'))) - 1
+            lw = (1 << (ord(r) - ord("a") + 1)) - 1
+            rw = (1 << (ord(l) - ord("a"))) - 1
             w = lw ^ rw
             res.append(check(w))
         return res
@@ -7614,6 +7619,7 @@ class LcaBinaryLifting:
             if j + 1 < n and land[i][j + 1] == 1:
                 mx_j = dfs(i, j + 1)[1]
             return (mx_i, mx_j)
+
         m, n = len(land), len(land[0])
         res = []
         for i, row in enumerate(land):
@@ -7718,5 +7724,36 @@ class LcaBinaryLifting:
             cnt += 1
             res += cnt
         return res
-        
 
+    # 2060. 同源字符串检测 (Check if an Original String Exists Given Two Encoded Strings)
+    def possiblyEquals(self, s1: str, s2: str) -> bool:
+        @cache
+        def dfs(i: int, j: int, d: int) -> bool:
+            if i == n and j == m:
+                return d == 0
+            if i < n and s1[i].isdigit():
+                x = 0
+                k = i
+                while k < n and s1[k].isdigit():
+                    x = x * 10 + int(s1[k])
+                    if dfs(k + 1, j, d + x):
+                        return True
+                    k += 1
+                return False
+            if j < m and s2[j].isdigit():
+                x = 0
+                k = j
+                while k < m and s2[k].isdigit():
+                    x = x * 10 + int(s2[k])
+                    if dfs(i, k + 1, d - x):
+                        return True
+                    k += 1
+                return False
+            if d < 0:
+                return i < n and dfs(i + 1, j, d + 1)
+            if d > 0:
+                return j < m and dfs(i, j + 1, d - 1)
+            return i < n and j < m and s1[i] == s2[j] and dfs(i + 1, j + 1, 0)
+
+        n, m = len(s1), len(s2)
+        return dfs(0, 0, 0)
