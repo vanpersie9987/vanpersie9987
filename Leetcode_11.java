@@ -4738,4 +4738,17 @@ public class Leetcode_11 {
 
     }
 
+    // 4145. 统计恰好两端等值子数组数目 (Count Subarrays With Exactly Two Equal Endpoints)
+    public int countSubarrays(int[] nums) {
+        int res = 0;
+        Set<Integer> set = new HashSet<>();
+        for (int x : nums) {
+            if (!set.add(x)) {
+                res += 1;
+            }
+        }
+        return res;
+
+    }
+
 }
