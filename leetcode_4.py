@@ -7680,3 +7680,15 @@ class LcaBinaryLifting:
                 return k == len(word)
             j += 1
         return i == n
+
+    # 4144. 子数组极值比之和 I (Sum of Subarray Extremum Ratios I)
+    def extremumRatioSum(self, nums: list[int]) -> float:
+        n = len(nums)
+        res = 0
+        for i in range(n):
+            mx, mn = 0, inf
+            for j in range(i, n):
+                mx = max(mx, nums[j])
+                mn = min(mn, nums[j])
+                res += mx / mn
+        return res
