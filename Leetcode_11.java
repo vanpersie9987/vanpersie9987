@@ -4811,4 +4811,20 @@ public class Leetcode_11 {
 
     }
 
+    // 4149. 子数组极值比之和 III (Sum of Subarray Extremum Ratios III)
+    public long extremumRatioSum4149(int[] nums) {
+        long res = 0L;
+        int cnt = 0;
+        int pre = 0;
+        for (int x : nums) {
+            if (pre != x) {
+                pre = x;
+                cnt = 0;
+            }
+            res += ++cnt;
+        }
+        return res;
+
+    }
+
 }
