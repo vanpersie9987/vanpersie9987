@@ -7707,6 +7707,17 @@ class LcaBinaryLifting:
     def calculateScore(self, word: str, chars: str, limits: list[int]) -> int:
         cnts = Counter(word)
         return sum(min(t, cnts[c]) for c, t in zip(chars, limits))
+
+    # 4149. 子数组极值比之和 III (Sum of Subarray Extremum Ratios III)
+    def extremumRatioSum(self, nums: list[int]) -> int:
+        res = pre = cnt = 0
+        for x in nums:
+            if x != pre:
+                pre = x
+                cnt = 0
+            cnt += 1
+            res += cnt
+        return res
         
 
     # 4146. 切换和衰减惩罚下的最大得分 I (Maximum Score With Switching and Decay Penalties I)
