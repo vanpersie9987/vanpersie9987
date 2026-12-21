@@ -4667,7 +4667,8 @@ public class Leetcode_11 {
         return -1;
     }
 
-    // 3872. 替换最多一个元素后的最长等差子数组 (Longest Arithmetic Sequence After Changing At Most One Element)
+    // 3872. 替换最多一个元素后的最长等差子数组 (Longest Arithmetic Sequence After Changing At Most
+    // One Element)
     public int longestArithmetic(int[] nums) {
         int n = nums.length;
         if (n <= 3) {
@@ -4775,7 +4776,6 @@ public class Leetcode_11 {
         }
         return res;
 
-
     }
 
     private long dfs4146(int i, int j, int k) {
@@ -4862,6 +4862,72 @@ public class Leetcode_11 {
             res %= MOD;
         }
         return memo4150[i][j] = res;
+    }
+
+    // 2060. 同源字符串检测 (Check if an Original String Exists Given Two Encoded Strings)
+    private int n1_2060;
+    private int n2_2060;
+    private char[] s1_2060;
+    private char[] s2_2060;
+    private Map<Group2060, Boolean> memo2060;
+
+    private record Group2060(int i, int j, int d) {
+    }
+
+    public boolean possiblyEquals(String s1, String s2) {
+        this.n1_2060 = s1.length();
+        this.n2_2060 = s2.length();
+        this.s1_2060 = s1.toCharArray();
+        this.s2_2060 = s2.toCharArray();
+        this.memo2060 = new HashMap<>();
+        return dfs2060(0, 0, 0);
+
+    }
+
+    private boolean dfs2060(int i, int j, int d) {
+        if (i == n1_2060 && j == n2_2060) {
+            return d == 0;
+        }
+        Group2060 g = new Group2060(i, j, d);
+        if (memo2060.containsKey(g)) {
+            return memo2060.get(g);
+        }
+        if (i < n1_2060 && Character.isDigit(s1_2060[i])) {
+            int k = i;
+            int x = 0;
+            while (k < n1_2060 && Character.isDigit(s1_2060[k])) {
+                x = x * 10 + s1_2060[k] - '0';
+                if (dfs2060(k + 1, j, d + x)) {
+                    memo2060.put(g, true);
+                    return memo2060.get(g);
+                }
+                ++k;
+            }
+            memo2060.put(g, false);
+            return memo2060.get(g);
+
+        }
+        if (j < n2_2060 && Character.isDigit(s2_2060[j])) {
+            int k = j;
+            int x = 0;
+            while (k < n2_2060 && Character.isDigit(s2_2060[k])) {
+                x = x * 10 + s2_2060[k] - '0';
+                if (dfs2060(i, k + 1, d - x)) {
+                    memo2060.put(g, true);
+                    return memo2060.get(g);
+                }
+                ++k;
+            }
+            memo2060.put(g, false);
+            return memo2060.get(g);
+        }
+        if (d < 0) {
+            return i < n1_2060 && dfs2060(i + 1, j, d + 1);
+        }
+        if (d > 0) {
+            return j < n2_2060 && dfs2060(i, j + 1, d - 1);
+        }
+        return i < n1_2060 && j < n2_2060 && s1_2060[i] == s2_2060[j] && dfs2060(i + 1, j + 1, 0);
     }
 
 }
