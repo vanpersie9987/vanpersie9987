@@ -4797,4 +4797,18 @@ public class Leetcode_11 {
 
     }
 
+    // 4148. 字符总分 (Total Character Score)
+    public int calculateScore(String word, String chars, int[] limits) {
+        int[] cnts = new int[26];
+        for (char c : word.toCharArray()) {
+            ++cnts[c - 'a'];
+        }
+        int res = 0;
+        for (int i = 0; i < chars.length(); ++i) {
+            res += Math.min(limits[i], cnts[chars.charAt(i) - 'a']);
+        }
+        return res;
+
+    }
+
 }
