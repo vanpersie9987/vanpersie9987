@@ -7705,10 +7705,8 @@ class LcaBinaryLifting:
 
     # 4148. 字符总分 (Total Character Score)
     def calculateScore(self, word: str, chars: str, limits: list[int]) -> int:
-        cnts = [0] * 26
-        for w in word:
-            cnts[ord(w) - ord('a')] += 1
-        return sum(min(t, cnts[ord(c) - ord('a')]) for c, t in zip(chars, limits))
+        cnts = Counter(word)
+        return sum(min(t, cnts[c]) for c, t in zip(chars, limits))
         
 
     # 4146. 切换和衰减惩罚下的最大得分 I (Maximum Score With Switching and Decay Penalties I)
