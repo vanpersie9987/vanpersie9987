@@ -7703,3 +7703,97 @@ class LcaBinaryLifting:
             s.add(x)
         return res
 
+    # 4148. 字符总分 (Total Character Score)
+    def calculateScore(self, word: str, chars: str, limits: list[int]) -> int:
+        cnts = [0] * 26
+        for w in word:
+            cnts[ord(w) - ord('a')] += 1
+        return sum(min(t, cnts[ord(c) - ord('a')]) for c, t in zip(chars, limits))
+        
+
+    # 4146. 切换和衰减惩罚下的最大得分 I (Maximum Score With Switching and Decay Penalties I)
+    # def maxScore(self, events: list[list[int]], transitionCost: list[list[int]], decay: list[int]) -> int:
+    #     @cache
+    #     def dfs(i: int, j: int, k: int) -> int:
+    #         if i == n:
+    #             return 0
+    #         res = -inf
+    #         for nxt_s in range(3):
+    #             if nxt_s != j:
+    #                 res = max(res, dfs(i + 1, nxt_s, 1) + events[i][nxt_s] - transitionCost[j][nxt_s])
+
+    #         if decay[j]:
+    #             res = max(res, dfs(i + 1, j, k + 1) + events[i][j] - decay[j] * k)
+    #         return res
+    #     n = len(events)
+    #     # dfs(i, j, k) i：位置, j：上一个状态, k：连续在j状态的个数
+    #     res = max(dfs(1, s, 1) + events[0][s] for s in range(3))
+    #     dfs.cache_clear()
+    #     return res
+
+    # def possiblyEquals(self, s1: str, s2: str) -> bool:
+    #     def dfs(i: int, j: int) -> bool:
+    #         def check(_j: int, _sum: int) -> int:
+    #             if _sum == 0:
+    #                 return _j
+    #             if _j == n2:
+    #                 return -1
+    #             if s2[_j].isalpha():
+    #                 return check(_j + 1, _sum - 1)
+    #             _k = _j
+    #             _ss = 0
+    #             while _k < len(s2) and s2[_k].isdigit():
+    #                 _ss = _ss * 10 + int(s2[_k])
+    #                 if _ss > _sum:
+    #                     return -1
+    #                 res = check(_k + 1, _sum - _ss)
+    #                 if res != -1:
+    #                     return res
+    #                 _k += 1
+    #             return -1
+
+    #         def check2(_i: int, _sum: int) -> int:
+    #             if _sum == 0:
+    #                 return _i
+    #             if _i == n1:
+    #                 return -1
+    #             if s1[_i].isalpha():
+    #                 return check2(_i + 1, _sum - 1)
+    #             _k = _i
+    #             _ss = 0
+    #             while _k < len(s1) and s1[_k].isdigit():
+    #                 _ss = _ss * 10 + int(s1[_k])
+    #                 if _ss > _sum:
+    #                     return -1
+    #                 res = check2(_k + 1, _sum - _ss)
+    #                 if res != -1:
+    #                     return res
+    #                 _k += 1
+    #             return -1
+    #         if i >= n1 or j >= n2:
+    #             return i == n1 and j == n2
+    #         if s1[i].isalpha() and s2[j].isalpha():
+    #             return s1[i] == s2[j] and dfs(i + 1, j + 1)
+    #         if s1[i].isdigit():
+    #             k1 = i
+    #             _s = 0
+    #             while k1 < n1 and s1[k1].isdigit():
+    #                 _s = _s * 10 + int(s1[k1])
+    #                 k = check(j, _s)
+    #                 if k != -1 and dfs(k1 + 1, k):
+    #                     return True
+    #                 k1 += 1
+    #         if s2[j].isdigit():
+    #             k2 = j
+    #             _s = 0
+    #             while k2 < n2 and s2[k2].isdigit():
+    #                 _s = _s * 10 + int(s2[k2])
+    #                 k = check2(i, _s)
+    #                 if k != -1 and dfs(k, k2 + 1):
+    #                     return True
+    #                 k2 += 1
+    #         return False
+    #     n1, n2 = len(s1), len(s2)
+    #     return dfs(0, 0)
+        
+

@@ -4751,4 +4751,50 @@ public class Leetcode_11 {
 
     }
 
+    // 4146. 切换和衰减惩罚下的最大得分 I (Maximum Score With Switching and Decay Penalties I)
+    private int n4146;
+    private int[][] events4146;
+    private int[][] transitionCost4146;
+    private int[] decay4146;
+    private long[][][] memo4146;
+
+    public long maxScore(int[][] events, int[][] transitionCost, int[] decay) {
+        this.n4146 = events.length;
+        this.events4146 = events;
+        this.transitionCost4146 = transitionCost;
+        this.decay4146 = decay;
+        this.memo4146 = new long[n4146][3][n4146];
+        for (long[][] r1 : memo4146) {
+            for (long[] r2 : r1) {
+                Arrays.fill(r2, Long.MIN_VALUE / 2);
+            }
+        }
+        long res = Long.MIN_VALUE;
+        for (int state = 0; state < 3; ++state) {
+            res = Math.max(res, dfs4146(1, state, 1) + events[0][state]);
+        }
+        return res;
+
+
+    }
+
+    private long dfs4146(int i, int j, int k) {
+        if (i == n4146) {
+            return 0L;
+        }
+        if (memo4146[i][j][k] != Long.MIN_VALUE / 2) {
+            return memo4146[i][j][k];
+        }
+        long res = Long.MIN_VALUE;
+        for (int nxt = 0; nxt < 3; ++nxt) {
+            if (j != nxt) {
+                res = Math.max(res, dfs4146(i + 1, nxt, 1) + events4146[i][nxt] - transitionCost4146[j][nxt]);
+            } else {
+                res = Math.max(res, dfs4146(i + 1, nxt, k + 1) + events4146[i][nxt] - (long) decay4146[nxt] * k);
+            }
+        }
+        return memo4146[i][j][k] = res;
+
+    }
+
 }
