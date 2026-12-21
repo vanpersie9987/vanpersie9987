@@ -4827,4 +4827,41 @@ public class Leetcode_11 {
 
     }
 
+    // 4150. 统计好数组的数目 (Count Good Arrays)
+    private int[] nums4150;
+    private int n4150;
+    private int[][] memo4150;
+
+    public int countGoodArrays(int[] nums) {
+        this.nums4150 = nums;
+        this.n4150 = nums.length;
+        this.memo4150 = new int[n4150][101];
+        for (int[] r : memo4150) {
+            Arrays.fill(r, -1);
+        }
+        final int MOD = (int) (1e9 + 7);
+        int res = 0;
+        for (int i = 1; i <= nums[0]; ++i) {
+            res += dfs4150(1, i);
+            res %= MOD;
+        }
+        return res;
+    }
+
+    private int dfs4150(int i, int j) {
+        if (i == n4150) {
+            return 1;
+        }
+        if (memo4150[i][j] != -1) {
+            return memo4150[i][j];
+        }
+        int res = 0;
+        final int MOD = (int) (1e9 + 7);
+        for (int k = Math.max(1, j - 1); k <= Math.min(nums4150[i], j + 1); ++k) {
+            res += dfs4150(i + 1, k);
+            res %= MOD;
+        }
+        return memo4150[i][j] = res;
+    }
+
 }

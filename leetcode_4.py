@@ -7718,6 +7718,22 @@ class LcaBinaryLifting:
             cnt += 1
             res += cnt
         return res
+
+    # def countGoodArrays(self, nums: list[int]) -> int:
+    #     @cache
+    #     def dfs(i: int, j: int) -> int:
+    #         if i == n:
+    #             return 1
+    #         res = 0
+    #         for k in range(max(1, j - 1), min(j + 2, nums[i] + 1)):
+    #             res += dfs(i + 1, k)
+    #         return res % MOD
+    #     n = len(nums)
+    #     MOD = 10**9 + 7
+    #     res = sum(dfs(1, x) for x in range(1, nums[0] + 1)) % MOD
+    #     dfs.cache_clear()
+    #     return res
+
         
 
     # 4146. 切换和衰减惩罚下的最大得分 I (Maximum Score With Switching and Decay Penalties I)
