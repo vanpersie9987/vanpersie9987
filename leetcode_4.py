@@ -7692,3 +7692,14 @@ class LcaBinaryLifting:
                 mn = min(mn, nums[j])
                 res += mx / mn
         return res
+
+    # 4145. 统计恰好两端等值子数组数目 (Count Subarrays With Exactly Two Equal Endpoints)
+    def countSubarrays(self, nums: list[int]) -> int:
+        s = set()
+        res = 0
+        for x in nums:
+            if x in s:
+                res += 1
+            s.add(x)
+        return res
+
