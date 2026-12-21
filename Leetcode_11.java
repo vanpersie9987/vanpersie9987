@@ -4721,4 +4721,21 @@ public class Leetcode_11 {
         return res;
     }
 
+    // 4144. 子数组极值比之和 I (Sum of Subarray Extremum Ratios I)
+    public double extremumRatioSum(int[] nums) {
+        double res = 0D;
+        int n = nums.length;
+        for (int i = 0; i < n; ++i) {
+            int mx = 0;
+            int mn = Integer.MAX_VALUE;
+            for (int j = i; j < n; ++j) {
+                mx = Math.max(mx, nums[j]);
+                mn = Math.min(mn, nums[j]);
+                res += (double) mx / mn;
+            }
+        }
+        return res;
+
+    }
+
 }
