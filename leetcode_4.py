@@ -7757,3 +7757,14 @@ class LcaBinaryLifting:
 
         n, m = len(s1), len(s2)
         return dfs(0, 0, 0)
+
+    # 2262. 字符串的总引力 (Total Appeal of A String)
+    def appealSum(self, s: str) -> int:
+        last = [-1] * 26
+        sum_g, res = 0, 0
+        for i, x in enumerate(s):
+            sum_g += i - last[ord(x) - ord('a')]
+            res += sum_g
+            last[ord(x) - ord('a')] = i
+        return res
+
