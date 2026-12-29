@@ -7777,3 +7777,13 @@ class LcaBinaryLifting:
         x = max(70, x)
         return min(100, x + t // slowRate)
 
+    # 4154. 两个字符串的排列差 II (Permutation Difference Between Two Strings II)
+    def findPermutationDifference(self, s: str, t: str) -> int:
+        d1 = defaultdict(deque)
+        for i, x in enumerate(s):
+            d1[x].append(i)
+        res = 0
+        for i, x in enumerate(t):
+            j = d1[x].popleft()
+            res += abs(i - j)
+        return res
