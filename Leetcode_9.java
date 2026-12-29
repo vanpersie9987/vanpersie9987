@@ -5421,25 +5421,27 @@ public class Leetcode_9 {
     // 3530. 有向无环图中合法拓扑排序的最大利润 (Maximum Profit from Valid Topological Order in DAG)
     private int[] memo3530;
     private int u3530;
-    private int[] score3530;
     private int[] pre3530;
+    private int[] score3530;
 
     public int maxProfit(int n, int[][] edges, int[] score) {
         if (edges.length == 0) {
             Arrays.sort(score);
             int res = 0;
             for (int i = 0; i < n; ++i) {
-                res += score[i] * (i + 1);
+                res += (i + 1) * score[i];
             }
             return res;
         }
         this.pre3530 = new int[n];
-        for (int[] edge : edges) {
-            pre3530[edge[1]] |= 1 << edge[0];
+        for (int[] e : edges) {
+            int u = e[0];
+            int v = e[1];
+            pre3530[v] |= 1 << u;
         }
-        this.memo3530 = new int[1 << n];
         this.u3530 = (1 << n) - 1;
         this.score3530 = score;
+        this.memo3530 = new int[1 << n];
         return dfs3530(0);
     }
 
@@ -5450,12 +5452,12 @@ public class Leetcode_9 {
         if (memo3530[i] != 0) {
             return memo3530[i];
         }
+        int j = Integer.bitCount(i) + 1;
         int res = 0;
-        for (int c = u3530 ^ i; c != 0; c &= c - 1) {
+        for (int c = i ^ u3530; c != 0; c &= c - 1) {
             int lb = Integer.numberOfTrailingZeros(c);
-            // lb未选择、且lb的直接祖先节点均已选择
-            if ((pre3530[lb] | i) == i) {
-                res = Math.max(res, dfs3530(i | (1 << lb)) + score3530[lb] * (Integer.bitCount(i) + 1));
+            if ((pre3530[lb] & i) == pre3530[lb]) {
+                res = Math.max(res, dfs3530(i | (1 << lb)) + j * score3530[lb]);
             }
         }
         return memo3530[i] = res;
