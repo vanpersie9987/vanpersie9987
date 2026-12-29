@@ -7767,4 +7767,3 @@ class LcaBinaryLifting:
             res += sum_g
             last[ord(x) - ord('a')] = i
         return res
-

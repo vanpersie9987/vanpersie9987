@@ -9712,19 +9712,18 @@ class Union924:
         def dfs(i: int) -> int:
             if i == u:
                 return 0
+            res = -inf
             j = i.bit_count() + 1
             c = i ^ u
-            res = 0
             while c:
                 lb = (c & -c).bit_length() - 1
-                if i | pre[lb] == i:
+                if pre[lb] & i == pre[lb]:
                     res = max(res, dfs(i | (1 << lb)) + j * score[lb])
                 c &= c - 1
             return res
-
         if len(edges) == 0:
             score.sort()
-            return sum(i * s for i, s in enumerate(score, start=1))
+            return sum((i + 1) * s for i, s in enumerate(score))
         pre = [0] * n
         for u, v in edges:
             pre[v] |= 1 << u
