@@ -7767,3 +7767,13 @@ class LcaBinaryLifting:
             res += sum_g
             last[ord(x) - ord('a')] = i
         return res
+
+    # 4153. 最大可达等级 (Maximum Reachable Level)
+    def maxLevel(self, x: int, fastRate: int, slowRate: int, t: int) -> int:
+        need = max(0, 70 - x) * fastRate
+        if need > t:
+            return x + t // fastRate
+        t -= need
+        x = max(70, x)
+        return min(100, x + t // slowRate)
+
