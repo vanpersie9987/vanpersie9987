@@ -4940,4 +4940,22 @@ public class Leetcode_11 {
         x = Math.max(70, x);
         return Math.min(100, x + t / slowRate);
     }
+
+    // 4154. 两个字符串的排列差 II (Permutation Difference Between Two Strings II)
+    public long findPermutationDifference(String s, String t) {
+        List<Integer>[] g = new ArrayList[26];
+        Arrays.setAll(g, o -> new ArrayList<>());
+        int n = s.length();
+        for (int i = 0; i < n; ++i) {
+            int id = s.charAt(i) - 'a';
+            g[id].add(i);
+        }
+        long res = 0L;
+        for (int i = n - 1; i >= 0; --i) {
+            int id = t.charAt(i) - 'a';
+            res += Math.abs(g[id].removeLast() - i);
+        }
+        return res;
+
+    }
 }

@@ -7779,11 +7779,12 @@ class LcaBinaryLifting:
 
     # 4154. 两个字符串的排列差 II (Permutation Difference Between Two Strings II)
     def findPermutationDifference(self, s: str, t: str) -> int:
-        d1 = defaultdict(deque)
+        d = [[] for _ in range(26)]
         for i, x in enumerate(s):
-            d1[x].append(i)
+            d[ord(x) - ord("a")].append(i)
         res = 0
-        for i, x in enumerate(t):
-            j = d1[x].popleft()
+        n = len(t)
+        for i in range(n - 1, -1, -1):
+            j = d[ord(t[i]) - ord("a")].pop()
             res += abs(i - j)
         return res
