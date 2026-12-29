@@ -4930,4 +4930,14 @@ public class Leetcode_11 {
         return i < n1_2060 && j < n2_2060 && s1_2060[i] == s2_2060[j] && dfs2060(i + 1, j + 1, 0);
     }
 
+    // 4153. 最大可达等级 (Maximum Reachable Level)
+    public int maxLevel(int x, int fastRate, int slowRate, int t) {
+        int need = Math.max(0, 70 - x) * fastRate;
+        if (need > t) {
+            return x + t / fastRate;
+        }
+        t -= need;
+        x = Math.max(70, x);
+        return Math.min(100, x + t / slowRate);
+    }
 }
