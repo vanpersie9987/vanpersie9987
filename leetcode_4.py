@@ -7788,3 +7788,9 @@ class LcaBinaryLifting:
             j = d[ord(t[i]) - ord("a")].pop()
             res += abs(i - j)
         return res
+
+    # 1791. 找出星型图的中心节点 (Find Center of Star Graph)
+    def findCenter(self, edges: List[List[int]]) -> int:
+        u0, v0 = edges[0]
+        u1, v1 = edges[1]
+        return u0 if u0 == u1 or u0 == v1 else v0
