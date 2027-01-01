@@ -7809,3 +7809,16 @@ class LcaBinaryLifting:
         u0, v0 = edges[0]
         u1, v1 = edges[1]
         return u0 if u0 == u1 or u0 == v1 else v0
+
+    # 1796. 字符串中第二大的数字 (Second Largest Digit in a String)
+    def secondHighest(self, s: str) -> int:
+        mx, mx2 = -1, -1
+        for x in s:
+            if x.isdigit():
+                x = int(x)
+                if x > mx:
+                    mx2 = mx
+                    mx = x
+                elif mx > x > mx2:
+                    mx2 = x
+        return mx2
