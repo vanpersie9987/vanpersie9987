@@ -7763,9 +7763,9 @@ class LcaBinaryLifting:
         last = [-1] * 26
         sum_g, res = 0, 0
         for i, x in enumerate(s):
-            sum_g += i - last[ord(x) - ord('a')]
+            sum_g += i - last[ord(x) - ord("a")]
             res += sum_g
-            last[ord(x) - ord('a')] = i
+            last[ord(x) - ord("a")] = i
         return res
 
     # 4153. 最大可达等级 (Maximum Reachable Level)
@@ -7788,3 +7788,18 @@ class LcaBinaryLifting:
             j = d[ord(t[i]) - ord("a")].pop()
             res += abs(i - j)
         return res
+
+    # 278. 第一个错误的版本 (First Bad Version)
+    def firstBadVersion(self, n: int) -> int:
+        # api
+        def isBadVersion(x: int) -> bool:
+            pass
+
+        left, right = 1, n
+        while left <= right:
+            mid = left + ((right - left) >> 1)
+            if isBadVersion(mid):
+                right = mid - 1
+            else:
+                left = mid + 1
+        return right + 1

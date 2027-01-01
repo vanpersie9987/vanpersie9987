@@ -4953,7 +4953,7 @@ public class Leetcode_11 {
         long res = 0L;
         for (int i = n - 1; i >= 0; --i) {
             int id = t.charAt(i) - 'a';
-            res += Math.abs(g[id].removeLast() - i);
+            res += Math.abs(g[id].remove(g[id].size() - 1) - i);
         }
         return res;
 
